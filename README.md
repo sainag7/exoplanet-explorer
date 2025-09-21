@@ -1,40 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# 🌌 Exoplanet Habitability Explorer
 
-## Getting Started
+An interactive visualization tool for exploring potentially habitable exoplanets using NASA's Exoplanet Archive data.
 
-First, run the development server:
+## 🚀 Features
 
+- **Habitability Scoring**: Custom 0-100 algorithm based on Kopparapu Habitable Zone model
+- **Interactive Visualization**: 36,000+ exoplanets with zoom, hover, and filtering
+- **Solar System Reference**: Earth, Mars, Jupiter, Saturn, and Neptune for comparison
+- **Scientific Accuracy**: Multi-parameter analysis including orbital stability and star similarity
+
+## 📊 Technology Stack
+
+- **Python 3.x**
+- **Pandas** - Data manipulation
+- **NumPy** - Mathematical computations
+- **Plotly** - Interactive visualizations
+
+## 🔧 Installation & Usage
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/sainag7/exoplanet-explorer.git
+cd exoplanet-explorer
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+pip install pandas numpy plotly
+```
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+3. Run the visualization:
+```bash
+python main.py
+```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## 📈 Results
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+- **17,585** highly habitable planets (score ≥ 85)
+- **197** marginally habitable planets (60-84)
+- **18,370** unlikely habitable planets (< 60)
+- **Closest habitable planet**: 1.30 parsecs from Earth
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔬 Scientific Methodology
 
-## Learn More
+### Habitability Scoring Algorithm (0-100 Scale)
 
-To learn more about Next.js, take a look at the following resources:
+**Base Scoring - Habitable Zone Position:**
+- Uses Kopparapu Habitable Zone Model (2013)
+- Calculates star luminosity: `L_star = (R_star²) × (T_star/5778)⁴`
+- **In HZ**: 50-85 points based on proximity to zone center
+- **Outside HZ**: 5-49 points based on distance from boundaries
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+**Multi-Factor Analysis:**
+- **Planet Size** (±25 points): Optimal Earth-like radius (0.8-1.4 Earth radii)
+- **Orbital Stability** (±8 points): Circular orbits preferred (eccentricity < 0.05)
+- **Star Similarity** (±8 points): Sun-like temperature (5778K ± 5%)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Classification Categories
+- **🌍 "Just Right"**: Score ≥ 85 (Highly habitable)
+- **⚠️ "Borderline"**: Score 60-84 (Marginally habitable)  
+- **🔥❄️ "Too Cold/Hot"**: Score < 60 (Unlikely habitable)
 
-## Deploy on Vercel
+## 📊 Data Source
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+NASA Exoplanet Archive - Planetary Systems Composite Data
+- **36,152 planets analyzed** (after quality filtering)
+- Updated with latest confirmed exoplanet discoveries
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+## 🎨 Visualization Features
+
+- **Interactive scatter plot** with logarithmic distance scaling
+- **Solar system reference planets** (Earth, Mars, Jupiter, Saturn, Neptune)
+- **Custom hover tooltips** with detailed planet parameters
+- **Color-coded habitability categories**
+- **Professional dark space theme**
+- **Export to HTML** functionality
+
+## 📸 Example Output
+
+The visualization generates an interactive plot showing:
+- X-axis: Distance from Earth (parsecs, log scale)
+- Y-axis: Goldilocks Habitability Score (0-100)
+- Colors: Habitability categories
+- Reference: Solar system planets as star markers
+
+## 🤝 Contributing
+
+Feel free to contribute by:
+1. Forking the repository
+2. Creating a feature branch
+3. Making your improvements
+4. Submitting a pull request
+
+## 📄 License
+
+This project is open source and available under the MIT License.
